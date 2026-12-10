@@ -72,6 +72,22 @@ reported by the original papers.
 | IR | 0.9523 | 0.8067 | 0.8779 | 0.4772 |
 | AA | 0.9527 | **0.8131** | **0.8840** | **0.4894** |
 
+The following comparisons overlay IR (blue) and AA (orange) on shared axes.
+Their traces were digitized from the saved validation PNGs, so plotted points
+are approximate; the metrics in the table are the original numerical results.
+
+![IR versus AA precision curves](pretrained/validation/confidence_product/comparisons/precision_comparison.png)
+
+![IR versus AA recall curves](pretrained/validation/confidence_product/comparisons/recall_comparison.png)
+
+![IR versus AA precision–recall curves](pretrained/validation/confidence_product/comparisons/pr_comparison.png)
+
+These confusion matrices show **absolute counts**, with rows as predictions and
+columns as ground truth. They use the validator's confusion-matrix matching
+rules, so their counts differ from the `TP@0.50`/`FP@0.50` table below.
+
+![IR versus AA unnormalized confusion matrices](pretrained/validation/confidence_product/comparisons/confusion_matrices_counts.png)
+
 ### Confidence-score analysis
 
 The table below analyzes every prediction retained at the validation floor
@@ -116,11 +132,13 @@ matches, and `new` controls track creation.
 
 ![AA BoT-SORT threshold trade-off](pretrained/validation/sa_decomposition/aa_threshold_tradeoff.png)
 
-Lowering AA's high/low/new settings from `.25/.10/.25` to
-`.005/.001/.005` cuts visible misses **11,458 → 7,010**, while invisible-frame
+Lowering AA's high/low settings from `.25/.10` to
+`.005/.001` cuts visible misses **11,458 → 7,010**, while invisible-frame
 false alarms rise **1,067 → 1,194** and conditional IoU falls **.715 → .694**.
 The net AOA gain **.617 → .630** motivates the lower setting. IR uses
-`.25/.10/.25`; all three AA thresholds changed together in this ablation.
+high/low `.25/.10`. In these three AA BoT-SORT runs, the new-track threshold
+was set equal to high; the displayed high/low pair is therefore sufficient
+to identify each operating point.
 
 ![Four SA frame outcomes and conditional IoU](pretrained/validation/sa_decomposition/sa_four_outcomes.png)
 
@@ -137,7 +155,7 @@ measured AOA selects the tracker thresholds. Detailed counts are in
 AOA is the official Anti-UAV CVPR 2025 Track-2 metric, computed per video and
 then macro-averaged.
 
-| Variant | AOA | SA | Mean miss rate |
+| Variant | AOA ↑ | SA ↑ | Mean miss rate ↓ |
 |---|---:|---:|---:|
 | `baseline_botsort` | 0.6280 | 0.6639 | 0.0534 |
 | `ir_botsort` | 0.6355 | 0.6708 | 0.0563 |

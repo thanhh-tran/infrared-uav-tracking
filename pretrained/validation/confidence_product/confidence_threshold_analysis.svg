@@ -3,7 +3,7 @@
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="560.0" y="30.0" text-anchor="middle" font-size="21" font-weight="600" fill="#303030">Detector confidence retention</text>
 <text x="560.0" y="52.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">Each curve is normalized to its own detections at conf = 0.001</text>
-<text x="285.0" y="66.0" text-anchor="middle" font-size="19" font-weight="600" fill="#303030">TP retention (85–100%)</text>
+<text x="285.0" y="66.0" text-anchor="middle" font-size="19" font-weight="600" fill="#303030">TP retention</text>
 <line x1="70" y1="390.0" x2="500" y2="390.0" stroke="#D9D9D9"/>
 <text x="58.0" y="395.0" text-anchor="end" font-size="13" font-weight="400" fill="#303030">85</text>
 <line x1="70" y1="290.0" x2="500" y2="290.0" stroke="#D9D9D9"/>
