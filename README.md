@@ -94,7 +94,6 @@ statistics.
 |---|---:|---:|---:|---:|---:|
 | IR class score | 831,127 | **115,970** | 715,157 | **0.6681 / 0.7550** | 0.0119 / 0.0021 |
 | AA product (`p_cls * p_AA`) | **146,219** | 107,856 | **38,363** | 0.6075 / 0.6332 | 0.0924 / 0.0128 |
-| AA anomaly score only (`p_AA`, ablation) | 372,433 | 111,703 | 260,730 | 0.8657 / 1.0000 | 0.0400 / 0.0034 |
 
 ![TP retention and FP suppression versus confidence threshold](pretrained/validation/confidence_product/confidence_threshold_analysis.svg)
 
@@ -130,8 +129,8 @@ invisible frames, and zero otherwise. AA misses fewer visible frames on both
 trackers, but its emitted boxes have lower mean IoU (BoT-SORT **.694 vs .703**;
 TrackTrack **.683 vs .691**). That explains why IR still has higher SA. The
 detector histogram cannot resolve `.005` (its bins are `.01` wide); the
-measured AOA selects the tracker thresholds. Detailed counts and the `p_AA`
-ablation are in [`pretrained/validation/`](pretrained/validation/).
+measured AOA selects the tracker thresholds. Detailed counts are in
+[`pretrained/validation/`](pretrained/validation/).
 
 ### Tracking
 
