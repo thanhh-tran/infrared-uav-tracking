@@ -3,11 +3,18 @@ runs/
 datasets/
 sbatch/
 pretrain/
-pretrained/
+# Keep checkpoints private, but publish compact validation reports.
+pretrained/*
+!pretrained/validation/
+!pretrained/validation/**
 tools/
-logs/
+# Publish only the curated inference-speed summary, not raw cluster logs.
+logs/*
+!logs/inference_speed_jz/
+!logs/inference_speed_jz/**
 tests/
 *.pt
+*.zip
 *.py[cod]
 __pycache__/
 *.cache
