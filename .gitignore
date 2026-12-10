@@ -7,6 +7,8 @@ pretrain/
 pretrained/*
 !pretrained/validation/
 !pretrained/validation/**
+# Keep per-video prediction folders local; publish only summary figures and CSV.
+pretrained/validation/sa_decomposition/*/
 tools/
 # Publish only the curated inference-speed summary, not raw cluster logs.
 logs/*

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="510" viewBox="0 0 1250 510">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#303030">
+<text x="625" y="32" font-size="21" font-weight="bold" text-anchor="middle">Why IR has higher SA despite more misses</text>
+<text x="625" y="54" font-size="13" text-anchor="middle" fill="#666">Exact per-frame SA decomposition · macro-averaged over 120 videos</text>
+<text x="36" y="114" font-size="17" font-weight="bold">BoT-SORT</text>
+<text x="250" y="114" font-size="13">Visible IoU contribution</text>
+<text x="720" y="114" font-size="13">Invisible-empty contribution</text>
+<text x="1030" y="114" font-size="13">SA</text>
+<text x="1135" y="114" font-size="13">Misses</text>
+<circle cx="45" cy="150" r="7" fill="#667F93"/>
+<text x="61" y="155" font-size="14">IR</text>
+<rect x="250" y="141" width="115.6" height="18" rx="3" fill="#667F93"/>
+<text x="670" y="155" font-size="13">0.6585</text>
+<rect x="720" y="141" width="110.6" height="18" rx="3" fill="#667F93"/>
+<text x="870" y="155" font-size="13">0.0123</text>
+<text x="1030" y="155" font-size="13" font-weight="bold">0.6708</text>
+<text x="1135" y="155" font-size="13">8,355</text>
+<circle cx="45" cy="203" r="7" fill="#CC7257"/>
+<text x="61" y="208" font-size="14">AA</text>
+<rect x="250" y="194" width="103.6" height="18" rx="3" fill="#CC7257"/>
+<text x="670" y="208" font-size="13">0.6545</text>
+<rect x="720" y="194" width="95.5" height="18" rx="3" fill="#CC7257"/>
+<text x="870" y="208" font-size="13">0.0106</text>
+<text x="1030" y="208" font-size="13" font-weight="bold">0.6651</text>
+<text x="1135" y="208" font-size="13">7,010</text>
+<line x1="30" y1="256" x2="1220" y2="256" stroke="#E3E3E3"/>
+<text x="36" y="299" font-size="17" font-weight="bold">TrackTrack</text>
+<text x="250" y="299" font-size="13">Visible IoU contribution</text>
+<text x="720" y="299" font-size="13">Invisible-empty contribution</text>
+<text x="1030" y="299" font-size="13">SA</text>
+<text x="1135" y="299" font-size="13">Misses</text>
+<circle cx="45" cy="335" r="7" fill="#667F93"/>
+<text x="61" y="340" font-size="14">IR</text>
+<rect x="250" y="326" width="144.8" height="18" rx="3" fill="#667F93"/>
+<text x="670" y="340" font-size="13">0.6683</text>
+<rect x="720" y="326" width="65.9" height="18" rx="3" fill="#667F93"/>
+<text x="870" y="340" font-size="13">0.0073</text>
+<text x="1030" y="340" font-size="13" font-weight="bold">0.6756</text>
+<text x="1135" y="340" font-size="13">4,503</text>
+<circle cx="45" cy="388" r="7" fill="#CC7257"/>
+<text x="61" y="393" font-size="14">AA</text>
+<rect x="250" y="379" width="124.9" height="18" rx="3" fill="#CC7257"/>
+<text x="670" y="393" font-size="13">0.6616</text>
+<rect x="720" y="379" width="66.1" height="18" rx="3" fill="#CC7257"/>
+<text x="870" y="393" font-size="13">0.0073</text>
+<text x="1030" y="393" font-size="13" font-weight="bold">0.6690</text>
+<text x="1135" y="393" font-size="13">3,740</text>
+<line x1="30" y1="441" x2="1220" y2="441" stroke="#E3E3E3"/>
+<text x="625" y="467" font-size="13" text-anchor="middle">SA = visible IoU contribution + invisible-empty contribution</text>
+<text x="625" y="488" font-size="12" text-anchor="middle" fill="#666">Visible bars start at 0.62 for readability; exact values are printed beside each bar.</text>
+</g></svg>

@@ -1,0 +1,12 @@
+{
+  "definition": "TP iff the Ultralytics one-to-one class-aware match is correct at IoU >= 0.50; FP otherwise",
+  "validation_conf_floor": 0.001,
+  "predictions": 831127,
+  "tp50": 115970,
+  "fp50": 715157,
+  "tp_confidence_mean": 0.6680992019131613,
+  "tp_confidence_median": 0.7550351023674011,
+  "fp_confidence_mean": 0.011883990298313881,
+  "fp_confidence_median": 0.0021433215588331223,
+  "bins": 100
+}

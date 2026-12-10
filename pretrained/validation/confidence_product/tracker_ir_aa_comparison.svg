@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="530" viewBox="0 0 1040 530">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#303030">
+<text x="520" y="32" text-anchor="middle" font-size="21" font-weight="bold">Tracking: fewer misses, but lower SA for AA</text>
+<text x="520" y="55" text-anchor="middle" font-size="13" fill="#666">Anti-UAV410 · 120 videos · final operating points</text>
+<text x="28" y="145" font-size="17" font-weight="bold">BoT-SORT</text>
+<text x="325" y="96" text-anchor="middle" font-size="15" font-weight="bold">SA ↑</text>
+<line x1="230" x2="420" y1="212" y2="212" stroke="#D8D8D8"/>
+<rect x="230" y="110" width="120.7" height="20" rx="3" fill="#667F93"/>
+<text x="424" y="125" font-size="13">0.6708</text>
+<rect x="230" y="159" width="107.2" height="20" rx="3" fill="#CC7257"/>
+<text x="424" y="174" font-size="13">0.6651</text>
+<text x="585" y="96" text-anchor="middle" font-size="15" font-weight="bold">Miss rate ↓</text>
+<line x1="490" x2="680" y1="212" y2="212" stroke="#D8D8D8"/>
+<rect x="490" y="110" width="133.6" height="20" rx="3" fill="#667F93"/>
+<text x="684" y="125" font-size="13">5.63%</text>
+<rect x="490" y="159" width="117.0" height="20" rx="3" fill="#CC7257"/>
+<text x="684" y="174" font-size="13">4.92%</text>
+<text x="840" y="96" text-anchor="middle" font-size="15" font-weight="bold">AOA ↑</text>
+<line x1="745" x2="935" y1="212" y2="212" stroke="#D8D8D8"/>
+<rect x="745" y="110" width="96.3" height="20" rx="3" fill="#667F93"/>
+<text x="939" y="125" font-size="13">0.6355</text>
+<rect x="745" y="159" width="82.1" height="20" rx="3" fill="#CC7257"/>
+<text x="939" y="174" font-size="13">0.6303</text>
+<circle cx="35" cy="120" r="7" fill="#667F93"/>
+<text x="50" y="125" font-size="14">IR</text>
+<circle cx="35" cy="169" r="7" fill="#CC7257"/>
+<text x="50" y="174" font-size="14">AA</text>
+<text x="28" y="355" font-size="17" font-weight="bold">TrackTrack</text>
+<text x="325" y="306" text-anchor="middle" font-size="15" font-weight="bold">SA ↑</text>
+<line x1="230" x2="420" y1="422" y2="422" stroke="#D8D8D8"/>
+<rect x="230" y="320" width="132.0" height="20" rx="3" fill="#667F93"/>
+<text x="424" y="335" font-size="13">0.6756</text>
+<rect x="230" y="369" width="116.3" height="20" rx="3" fill="#CC7257"/>
+<text x="424" y="384" font-size="13">0.6690</text>
+<text x="585" y="306" text-anchor="middle" font-size="15" font-weight="bold">Miss rate ↓</text>
+<line x1="490" x2="680" y1="422" y2="422" stroke="#D8D8D8"/>
+<rect x="490" y="320" width="69.9" height="20" rx="3" fill="#667F93"/>
+<text x="684" y="335" font-size="13">2.94%</text>
+<rect x="490" y="369" width="59.7" height="20" rx="3" fill="#CC7257"/>
+<text x="684" y="384" font-size="13">2.51%</text>
+<text x="840" y="306" text-anchor="middle" font-size="15" font-weight="bold">AOA ↑</text>
+<line x1="745" x2="935" y1="422" y2="422" stroke="#D8D8D8"/>
+<rect x="745" y="320" width="140.4" height="20" rx="3" fill="#667F93"/>
+<text x="939" y="335" font-size="13">0.6517</text>
+<rect x="745" y="369" width="123.3" height="20" rx="3" fill="#CC7257"/>
+<text x="939" y="384" font-size="13">0.6454</text>
+<circle cx="35" cy="330" r="7" fill="#667F93"/>
+<text x="50" y="335" font-size="14">IR</text>
+<circle cx="35" cy="379" r="7" fill="#CC7257"/>
+<text x="50" y="384" font-size="14">AA</text>
+<text x="520" y="486" text-anchor="middle" font-size="13" fill="#555">IR: high/new 0.25, low 0.10   ·   AA: high/new 0.005, low 0.001</text>
+<text x="520" y="508" text-anchor="middle" font-size="12" fill="#777">Bars are scaled within each metric; read the printed values for exact comparison.</text>
+</g></svg>

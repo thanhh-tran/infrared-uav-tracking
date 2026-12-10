@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="475" viewBox="0 0 1120 475">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="560.0" y="30.0" text-anchor="middle" font-size="21" font-weight="600" fill="#303030">Detector confidence retention</text>
+<text x="560.0" y="52.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">Each curve is normalized to its own detections at conf = 0.001</text>
+<text x="285.0" y="66.0" text-anchor="middle" font-size="19" font-weight="600" fill="#303030">TP retention (85–100%)</text>
+<line x1="70" y1="390.0" x2="500" y2="390.0" stroke="#D9D9D9"/>
+<text x="58.0" y="395.0" text-anchor="end" font-size="13" font-weight="400" fill="#303030">85</text>
+<line x1="70" y1="290.0" x2="500" y2="290.0" stroke="#D9D9D9"/>
+<text x="58.0" y="295.0" text-anchor="end" font-size="13" font-weight="400" fill="#303030">90</text>
+<line x1="70" y1="190.0" x2="500" y2="190.0" stroke="#D9D9D9"/>
+<text x="58.0" y="195.0" text-anchor="end" font-size="13" font-weight="400" fill="#303030">95</text>
+<line x1="70" y1="90.0" x2="500" y2="90.0" stroke="#D9D9D9"/>
+<text x="58.0" y="95.0" text-anchor="end" font-size="13" font-weight="400" fill="#303030">100</text>
+<text x="70.0" y="414.0" text-anchor="middle" font-size="13" font-weight="400" fill="#303030">0.00</text>
+<text x="141.7" y="414.0" text-anchor="middle" font-size="13" font-weight="400" fill="#303030">0.05</text>
+<text x="213.3" y="414.0" text-anchor="middle" font-size="13" font-weight="400" fill="#303030">0.10</text>
+<text x="285.0" y="414.0" text-anchor="middle" font-size="13" font-weight="400" fill="#303030">0.15</text>
+<text x="356.7" y="414.0" text-anchor="middle" font-size="13" font-weight="400" fill="#303030">0.20</text>
+<text x="428.3" y="414.0" text-anchor="middle" font-size="13" font-weight="400" fill="#303030">0.25</text>
+<text x="500.0" y="414.0" text-anchor="middle" font-size="13" font-weight="400" fill="#303030">0.30</text>
+<line x1="84.3" y1="90" x2="84.3" y2="390" stroke="#A6A6A6" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="141.7" y1="90" x2="141.7" y2="390" stroke="#A6A6A6" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="213.3" y1="90" x2="213.3" y2="390" stroke="#A6A6A6" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="356.7" y1="90" x2="356.7" y2="390" stroke="#A6A6A6" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="428.3" y1="90" x2="428.3" y2="390" stroke="#A6A6A6" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 70.00 90.00 L 84.33 168.43 L 98.67 192.39 L 113.00 206.24 L 127.33 216.95 L 141.67 225.28 L 156.00 231.93 L 170.33 238.62 L 184.67 243.95 L 199.00 248.20 L 213.33 252.34 L 227.67 256.42 L 242.00 260.27 L 256.33 263.77 L 270.67 267.29 L 285.00 270.58 L 299.33 273.60 L 313.67 276.26 L 328.00 279.32 L 342.33 282.00 L 356.67 284.62 L 371.00 286.79 L 385.33 289.45 L 399.67 291.62 L 414.00 294.12 L 428.33 296.52 L 442.67 299.09 L 457.00 301.45 L 471.33 304.49 L 485.67 306.80 L 500.00 309.19" fill="none" stroke="#667F93" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M 70.00 90.00 L 84.33 115.11 L 98.67 125.84 L 113.00 132.32 L 127.33 136.88 L 141.67 141.27 L 156.00 144.41 L 170.33 147.74 L 184.67 150.86 L 199.00 153.18 L 213.33 155.31 L 227.67 157.13 L 242.00 159.06 L 256.33 160.63 L 270.67 162.23 L 285.00 163.60 L 299.33 165.01 L 313.67 166.53 L 328.00 168.01 L 342.33 169.16 L 356.67 170.85 L 371.00 172.46 L 385.33 173.93 L 399.67 175.41 L 414.00 177.06 L 428.33 178.82 L 442.67 180.49 L 457.00 182.22 L 471.33 184.13 L 485.67 186.33 L 500.00 188.26" fill="none" stroke="#CC7257" stroke-width="3.2" stroke-linejoin="round"/>
+<line x1="70" y1="390" x2="500" y2="390" stroke="#444"/>
+<line x1="70" y1="90" x2="70" y2="390" stroke="#444"/>
+<text x="285.0" y="446.0" text-anchor="middle" font-size="15" font-weight="400" fill="#303030">Confidence threshold</text>
+<text x="-2.0" y="240.0" text-anchor="middle" font-size="15" font-weight="400" fill="#303030" transform="rotate(-90 -2 240.0)">Retained TP (%)</text>
+<line x1="330" y1="115" x2="364" y2="115" stroke="#667F93" stroke-width="3.2"/>
+<text x="374.0" y="120.0" text-anchor="start" font-size="13" font-weight="400" fill="#303030">IR (n=115,970)</text>
+<line x1="330" y1="142" x2="364" y2="142" stroke="#CC7257" stroke-width="3.2"/>
+<text x="374.0" y="147.0" text-anchor="start" font-size="13" font-weight="400" fill="#303030">AA (n=107,856)</text>
+<text x="855.0" y="66.0" text-anchor="middle" font-size="19" font-weight="600" fill="#303030">FP retention</text>
+<line x1="640" y1="390.0" x2="1070" y2="390.0" stroke="#D9D9D9"/>
+<text x="628.0" y="395.0" text-anchor="end" font-size="13" font-weight="400" fill="#303030">0</text>
+<line x1="640" y1="330.0" x2="1070" y2="330.0" stroke="#D9D9D9"/>
+<text x="628.0" y="335.0" text-anchor="end" font-size="13" font-weight="400" fill="#303030">20</text>
+<line x1="640" y1="270.0" x2="1070" y2="270.0" stroke="#D9D9D9"/>
+<text x="628.0" y="275.0" text-anchor="end" font-size="13" font-weight="400" fill="#303030">40</text>
+<line x1="640" y1="210.0" x2="1070" y2="210.0" stroke="#D9D9D9"/>
+<text x="628.0" y="215.0" text-anchor="end" font-size="13" font-weight="400" fill="#303030">60</text>
+<line x1="640" y1="150.0" x2="1070" y2="150.0" stroke="#D9D9D9"/>
+<text x="628.0" y="155.0" text-anchor="end" font-size="13" font-weight="400" fill="#303030">80</text>
+<line x1="640" y1="90.0" x2="1070" y2="90.0" stroke="#D9D9D9"/>
+<text x="628.0" y="95.0" text-anchor="end" font-size="13" font-weight="400" fill="#303030">100</text>
+<text x="640.0" y="414.0" text-anchor="middle" font-size="13" font-weight="400" fill="#303030">0.00</text>
+<text x="711.7" y="414.0" text-anchor="middle" font-size="13" font-weight="400" fill="#303030">0.05</text>
+<text x="783.3" y="414.0" text-anchor="middle" font-size="13" font-weight="400" fill="#303030">0.10</text>
+<text x="855.0" y="414.0" text-anchor="middle" font-size="13" font-weight="400" fill="#303030">0.15</text>
+<text x="926.7" y="414.0" text-anchor="middle" font-size="13" font-weight="400" fill="#303030">0.20</text>
+<text x="998.3" y="414.0" text-anchor="middle" font-size="13" font-weight="400" fill="#303030">0.25</text>
+<text x="1070.0" y="414.0" text-anchor="middle" font-size="13" font-weight="400" fill="#303030">0.30</text>
+<line x1="654.3" y1="90" x2="654.3" y2="390" stroke="#A6A6A6" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="711.7" y1="90" x2="711.7" y2="390" stroke="#A6A6A6" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="783.3" y1="90" x2="783.3" y2="390" stroke="#A6A6A6" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="926.7" y1="90" x2="926.7" y2="390" stroke="#A6A6A6" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="998.3" y1="90" x2="998.3" y2="390" stroke="#A6A6A6" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 640.00 90.00 L 654.33 352.17 L 668.67 368.55 L 683.00 374.32 L 697.33 377.38 L 711.67 379.25 L 726.00 380.57 L 740.33 381.59 L 754.67 382.36 L 769.00 382.97 L 783.33 383.49 L 797.67 383.88 L 812.00 384.23 L 826.33 384.56 L 840.67 384.84 L 855.00 385.11 L 869.33 385.35 L 883.67 385.59 L 898.00 385.77 L 912.33 385.93 L 926.67 386.11 L 941.00 386.26 L 955.33 386.40 L 969.67 386.54 L 984.00 386.66 L 998.33 386.79 L 1012.67 386.90 L 1027.00 387.01 L 1041.33 387.13 L 1055.67 387.25 L 1070.00 387.36" fill="none" stroke="#667F93" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M 640.00 90.00 L 654.33 226.64 L 668.67 262.32 L 683.00 281.85 L 697.33 295.17 L 711.67 305.06 L 726.00 312.89 L 740.33 318.60 L 754.67 323.31 L 769.00 326.94 L 783.33 330.30 L 797.67 332.84 L 812.00 335.35 L 826.33 337.73 L 840.67 339.79 L 855.00 341.47 L 869.33 342.85 L 883.67 344.18 L 898.00 345.46 L 912.33 346.65 L 926.67 347.73 L 941.00 348.58 L 955.33 349.48 L 969.67 350.32 L 984.00 351.15 L 998.33 351.86 L 1012.67 352.47 L 1027.00 353.25 L 1041.33 353.78 L 1055.67 354.43 L 1070.00 354.94" fill="none" stroke="#CC7257" stroke-width="3.2" stroke-linejoin="round"/>
+<line x1="640" y1="390" x2="1070" y2="390" stroke="#444"/>
+<line x1="640" y1="90" x2="640" y2="390" stroke="#444"/>
+<text x="855.0" y="446.0" text-anchor="middle" font-size="15" font-weight="400" fill="#303030">Confidence threshold</text>
+<text x="568.0" y="240.0" text-anchor="middle" font-size="15" font-weight="400" fill="#303030" transform="rotate(-90 568 240.0)">Retained FP (%)</text>
+<line x1="900" y1="115" x2="934" y2="115" stroke="#667F93" stroke-width="3.2"/>
+<text x="944.0" y="120.0" text-anchor="start" font-size="13" font-weight="400" fill="#303030">IR (n=715,157)</text>
+<line x1="900" y1="142" x2="934" y2="142" stroke="#CC7257" stroke-width="3.2"/>
+<text x="944.0" y="147.0" text-anchor="start" font-size="13" font-weight="400" fill="#303030">AA (n=38,363)</text>
+</g>
+</svg>

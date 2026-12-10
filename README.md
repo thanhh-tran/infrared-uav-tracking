@@ -72,6 +72,159 @@ reported by the original papers.
 | IR | 0.9523 | 0.8067 | 0.8779 | 0.4772 |
 | AA | 0.9527 | **0.8131** | **0.8840** | **0.4894** |
 
+### Confidence-score analysis
+
+The table below analyzes every prediction retained at the validation floor
+`conf=0.001`. A prediction is counted as a true positive only when it is part of
+the one-to-one, class-aware Ultralytics matching at IoU >= 0.50; all remaining
+predictions are counted as false positives. The deployed AA confidence is the
+product `p_cls * p_AA`.
+
+Here, **predictions** means the total number of boxes remaining over the entire
+test set after confidence filtering at `0.001` and NMS (subject also to the
+validator's per-image `max_det` limit). It is not the number of raw YOLO anchor
+outputs, frames, or unique targets. Therefore, the AA total of 146,219 is
+exactly `107,856 TP + 38,363 FP`. For comparison, IR retains
+`115,970 TP + 715,157 FP = 831,127` boxes under the same validation protocol.
+The much smaller AA total is primarily caused by the product score pushing a
+large number of weak candidates below `0.001` before they enter the reported
+statistics.
+
+| Score | Predictions | TP@0.50 | FP@0.50 | TP confidence (mean / median) | FP confidence (mean / median) |
+|---|---:|---:|---:|---:|---:|
+| IR class score | 831,127 | **115,970** | 715,157 | **0.6681 / 0.7550** | 0.0119 / 0.0021 |
+| AA product (`p_cls * p_AA`) | **146,219** | 107,856 | **38,363** | 0.6075 / 0.6332 | 0.0924 / 0.0128 |
+| AA anomaly score only (`p_AA`, ablation) | 372,433 | 111,703 | 260,730 | 0.8657 / 1.0000 | 0.0400 / 0.0034 |
+
+![TP retention and FP suppression versus confidence threshold](pretrained/validation/confidence_product/confidence_threshold_analysis.svg)
+
+Changes from IR to AA:
+
+- Total predictions decrease by **82.4%**.
+- False positives decrease by **94.6%**.
+- True positives decrease by **7.0%**.
+- The number of lost true positives is **8,114**.
+- Median TP confidence decreases from **0.755 to 0.633**.
+- Median confidence among the remaining false positives increases from
+  **0.0021 to 0.0128**.
+
+#### Interpretation
+
+AA behaves like a strong prediction filter:
+
+- It removes most low-confidence background predictions.
+- It retains approximately 93% of the true positives produced by IR.
+- Its median TP confidence is lower, but this alone does not describe the
+  low-confidence tail that controls tracker thresholds.
+
+The cumulative threshold analysis gives a more useful operational picture:
+
+| Threshold | IR TP retained | AA TP retained | IR FP remaining | AA FP remaining |
+|---:|---:|---:|---:|---:|
+| 0.01 | 96.08% | **98.74%** | 90,188 | **20,890** |
+| 0.05 | 93.24% | **97.44%** | 25,621 | **10,862** |
+| 0.10 | 91.88% | **96.73%** | 15,528 | **7,634** |
+| 0.20 | 90.27% | **95.96%** | 9,271 | **5,405** |
+| 0.25 | 89.67% | **95.56%** | 7,647 | **4,877** |
+
+At all tested tracker thresholds from 0.01 to 0.25, AA retains a larger
+fraction of its initial true positives and leaves fewer false positives than
+IR. Consequently, AA's lower TP median does **not** by itself explain its
+tracking misses. A median summarizes the center of a distribution, whereas
+tracker initiation depends on the mass below a particular threshold and on
+when detections occur in each video. The remaining tracking gap must therefore
+also involve temporal factors such as detection gaps, track initialization,
+association, and the final one-box output policy. AA achieves better mAP
+because its overall ranking and localization are better, but detector AP and
+tracking miss rate still do not necessarily improve together.
+
+The official SA rule has four frame outcomes: visible with a box receives its
+IoU, visible without a box receives zero, invisible without a box receives one,
+and invisible with a box receives zero. The first and third outcomes contribute
+positive points; the other two explain lost opportunities. We recomputed all
+four categories from the original per-frame predictions and annotations for
+the measured AA threshold runs and both final tracker comparisons. The
+reconstructed per-video SA and miss counts match the original AOA reports.
+
+![AA BoT-SORT threshold trade-off](pretrained/validation/sa_decomposition/aa_threshold_tradeoff.png)
+
+The AA BoT-SORT threshold sequence (high/low/new) was
+`0.25/0.10/0.25` → `0.10/0.005/0.10` → `0.005/0.001/0.005`.
+Across those measured configurations, visible misses fell
+**11,458 → 8,928 → 7,010**, while false alarms in invisible frames rose
+**1,067 → 1,108 → 1,194** and mean IoU conditional on a visible output fell
+**0.7154 → 0.7036 → 0.6945**. The additional recovered frames still raised
+SA **0.6611 → 0.6641 → 0.6651** and AOA **0.6165 → 0.6243 → 0.6303**.
+The dashed IR BoT-SORT reference uses `0.25/0.10/0.25`; its 8,355 misses,
+SA 0.6708, and AOA 0.6355 show that fewer misses do not necessarily imply
+better overlap accuracy. These experiments changed three tracker thresholds
+together, so they cannot isolate the effect of any single threshold.
+
+In BoT-SORT, `low` is the minimum confidence considered for association,
+`high` enters the first association stage, and `new` permits unmatched
+detections to start a track. AA's product confidence `p_cls * p_AA` makes
+weak UAV detections easier to discard at the IR thresholds. Lowering all three
+AA thresholds lets more of them maintain or start tracks, reducing misses;
+it also admits weaker boxes and more false alarms. The net effect favors the
+low AA setting on AOA, even though its conditional IoU falls. The histogram
+above is detector-level evidence for testing lower thresholds; the measured
+tracker AOA is what selects the final setting.
+
+![Four SA frame outcomes and conditional IoU](pretrained/validation/sa_decomposition/sa_four_outcomes.png)
+
+| Tracker | Model | Visible with box | Visible miss | Invisible empty | Invisible false alarm | Mean IoU given visible box | SA |
+|---|---|---:|---:|---:|---:|---:|---:|
+| BoT-SORT | IR | 118,673 | 8,355 | 1,575 | 1,047 | 0.7026 | 0.6708 |
+| BoT-SORT | AA | 120,018 | 7,010 | 1,428 | 1,194 | 0.6945 | 0.6651 |
+| TrackTrack | IR | 122,525 | 4,503 | 961 | 1,661 | 0.6913 | 0.6756 |
+| TrackTrack | AA | 123,288 | 3,740 | 1,008 | 1,614 | 0.6835 | 0.6690 |
+
+The main reason IR has higher SA is now measured rather than inferred: among
+visible frames where a box is emitted, IR has higher mean IoU on both trackers.
+AA recovers more visible frames, but those additional outputs and other output
+differences lower its overall visible-IoU contribution by 0.0040 on BoT-SORT
+and 0.0067 on TrackTrack. BoT-SORT AA also gets 147 fewer correct invisible
+frames, reducing its SA by another 0.0017. TrackTrack's invisible contribution
+is effectively tied. AA therefore has a lower miss rate but lower SA on both
+trackers; its miss advantage does not fully offset the SA deficit in AOA.
+
+The detector-level confidence figure above explains why threshold choice is
+worth testing: at the common validation floor of `0.001`, the AA product score
+retains far fewer boxes and 8,114 fewer IoU-matched TPs than IR, despite AA's
+better AP ranking. It cannot alone predict tracker behavior: its TP/FP
+histograms contain no temporal association or one-box output policy, and the
+stored 0.01-wide bins cannot resolve the `0.005` operating point. The tracker
+figure supplies the direct empirical evidence for choosing AA's lower
+thresholds. It does not establish that the confidence product alone caused
+every tracking miss or localization difference.
+
+The 8,114 fewer AA TP at the common `0.001` floor cannot be attributed solely
+to thresholding from these aggregated files: a candidate may fall below the
+floor, be removed by NMS, or fail the IoU-based one-to-one match.
+
+Using `p_AA` alone recovers only 3,847 true positives compared with the product
+score, but introduces 222,367 additional false positives. Its TP median also
+saturates at 1.0, indicating poor calibration as a standalone detection
+confidence. It is consequently retained only as an ablation; `p_cls * p_AA`
+is the final AA score used by this project.
+
+The original probability-density plot is retained as a supplementary artifact.
+Those density curves are normalized independently for TP and FP, so their
+vertical heights describe distribution shape rather than absolute detection
+counts. In particular, within the first confidence
+bin `[0.00, 0.01)`, IR has 624,969 false positives and AA has only 17,473, even
+though both curves are independently rescaled to integrate to one. The plotted
+density is 87.4 for IR and 45.5 for AA because this bin contains 87.4% of all
+IR false positives but 45.5% of all AA false positives. Thus, the lower AA
+curve near zero does **not** imply a larger absolute FP count. It means that AA
+has far fewer false positives overall, while its smaller residual FP population
+is relatively less concentrated at scores extremely close to zero. This is
+also why the median confidence of the remaining AA false positives is higher
+despite their count being much lower. Absolute comparisons must use the table
+or the `tp_count` and `fp_count` columns in the CSV. Full CSV/JSON statistics,
+PR/F1/P/R curves, confusion matrices, and the `p_AA`-only ablation are available under
+[`pretrained/validation/`](pretrained/validation/).
+
 ### Tracking
 
 AOA is the official Anti-UAV CVPR 2025 Track-2 metric, computed per video and
