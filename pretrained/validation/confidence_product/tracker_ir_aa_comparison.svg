@@ -49,6 +49,6 @@
 <text x="50" y="335" font-size="14">IR</text>
 <circle cx="35" cy="379" r="7" fill="#CC7257"/>
 <text x="50" y="384" font-size="14">AA</text>
-<text x="520" y="486" text-anchor="middle" font-size="13" fill="#555">IR: high 0.25, low 0.10   ·   AA: high 0.005, low 0.001</text>
+<text x="520" y="486" text-anchor="middle" font-size="13" fill="#555">IR: high 0.25, low 0.10   ·   AA: high 0.05, low 0.001</text>
 <text x="520" y="508" text-anchor="middle" font-size="12" fill="#777">Bars are scaled within each metric; read the printed values for exact comparison.</text>
 </g></svg>

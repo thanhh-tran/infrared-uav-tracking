@@ -133,7 +133,7 @@ matches, and `new` controls track creation.
 ![AA BoT-SORT threshold trade-off](pretrained/validation/sa_decomposition/aa_threshold_tradeoff.png)
 
 Lowering AA's high/low settings from `.25/.10` to
-`.005/.001` cuts visible misses **11,458 → 7,010**, while invisible-frame
+`.05/.001` cuts visible misses **11,458 → 7,010**, while invisible-frame
 false alarms rise **1,067 → 1,194** and conditional IoU falls **.715 → .694**.
 The net AOA gain **.617 → .630** motivates the lower setting. IR uses
 high/low `.25/.10`. In these three AA BoT-SORT runs, the new-track threshold
@@ -146,8 +146,8 @@ SA gives IoU to visible frames with a box, one point to correctly empty
 invisible frames, and zero otherwise. AA misses fewer visible frames on both
 trackers, but its emitted boxes have lower mean IoU (BoT-SORT **.694 vs .703**;
 TrackTrack **.683 vs .691**). That explains why IR still has higher SA. The
-detector histogram cannot resolve `.005` (its bins are `.01` wide); the
-measured AOA selects the tracker thresholds. Detailed counts are in
+detector confidence histograms alone cannot determine the best tracker thresholds;
+the measured AOA selects the operating point. Detailed counts are in
 [`pretrained/validation/`](pretrained/validation/).
 
 ### Tracking

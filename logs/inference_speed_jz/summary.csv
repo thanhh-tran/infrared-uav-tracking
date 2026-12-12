@@ -1,6 +1,6 @@
-variant,job_id,gpu,videos,frames,total_timed_seconds,micro_fps,ms_per_frame
-baseline_botsort,870308,NVIDIA H100 80GB HBM3,10,14270,387.463,36.829,27.152
-ir_botsort,870309,NVIDIA H100 80GB HBM3,10,14270,394.241,36.196,27.627
-ir_tracktrack,870310,NVIDIA H100 80GB HBM3,10,14270,398.387,35.819,27.918
-aa_botsort,870311,NVIDIA H100 80GB HBM3,10,14270,400.606,35.621,28.073
-aa_tracktrack,870313,NVIDIA H100 80GB HBM3,10,14270,402.072,35.491,28.176
+variant,job_id,videos,frames,total_timed_seconds,micro_fps,ms_per_frame
+baseline_botsort,870308,10,14270,387.463,36.829,27.152
+ir_botsort,870309,10,14270,394.241,36.196,27.627
+ir_tracktrack,870310,10,14270,398.387,35.819,27.918
+aa_botsort,870311,10,14270,400.606,35.621,28.073
+aa_tracktrack,870313,10,14270,402.072,35.491,28.176
